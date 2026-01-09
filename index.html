@@ -1,11 +1,4 @@
-<!-- Votre Objectif
-Vous avez reçu un composant web défectueux : une carte de prix avec des problèmes de mise en page et des boutons qui ne répondent pas. Votre tâche consiste à le réparer, à le remanier et à le préparer à la réutilisation à l'aide de l'IA.
-
-
-Instructions
-Copiez cet extrait brisé dans Cursor :
-
- 
+<!-- Ancien CODE:
 
 <! DOCTYPE html>
 <html>
@@ -71,15 +64,227 @@ li<li>Basic Support</li>
 </body>
 </html>
 
- 
+<!-Prompt IA identification et correction des bogues de mise en page. -->
 
-Utilisez le chat AI de Cursor pour identifier et corriger les bogues de mise en page.
+<!-- Voici les erreurs identifiées et le code HTML corrigé :
+Erreurs identifiées et corrigées :
+Balise DOCTYPE : <! DOCTYPE html> → <!DOCTYPE html> (espace supprimé)
+Balise head : <tête> → <head> (balise HTML en anglais)
+Propriétés CSS : syntaxe incorrecte et noms en français corrigés :
+width : 300px ; → width: 300px;
+Margin : Auto ; → margin: auto;
+Couleur de fond → background-color
+Box-shdow → box-shadow
+Rembourrage → padding
+text-align : gauche → text-align: left
+Poids de la police : gras → font-weight: bold
+Couleur : vert → color: green
+Bordure en bas → border-bottom
+Arrière-plan → background
+Couleur : Blanc → color: white
+frontière : aucune → border: none
+Marge-haut → margin-top
+survol → hover
+Sélecteur CSS : .présente li → .features li
+Balise h2 : <h2 class="title">Plan de base<h2> → </h2> (balise fermante manquante)
+Balise li : li<li> → <li> (balise ouvrante manquante)
+Balise ul : </ ul> → </ul> (espace supprimé)
+Cohérence des classes : .prix dans CSS mais class="pricing" dans HTML → uniformisé en .pricing
+Amélioration : ajout de cursor: pointer; sur le bouton -->
 
- 
-Transformez-le en un composant réutilisable (par exemple, Card(title, price, features)).
+<!-- Code HTML corrigé : -->
 
- 
-Collez le code mis à jour dans un nouveau fichier et testez-le.
 
- 
-Soumettez le code avant et après, ainsi que la prompt IA utilisée. -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composant Pricing Card Réutilisable</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .pricing {
+            width: 300px;
+            margin: 0;
+            background-color: #fff;
+            box-shadow: 0 0 10px #ccc;
+            padding: 20px;
+            text-align: left;
+            border-radius: 8px;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 18px;
+            color: green;
+            margin-bottom: 15px;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            background: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: darkblue;
+        }
+
+        .pricing-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pricing-container" id="pricing-container"></div>
+
+    <script>
+        // Composant réutilisable PricingCard
+        class PricingCard {
+            constructor(title, price, features, buttonText = "Start Trial", onButtonClick = null) {
+                this.title = title;
+                this.price = price;
+                this.features = features;
+                this.buttonText = buttonText;
+                this.onButtonClick = onButtonClick;
+            }
+
+            render() {
+                const card = document.createElement('div');
+                card.className = 'pricing';
+                
+                const titleElement = document.createElement('h2');
+                titleElement.className = 'title';
+                titleElement.textContent = this.title;
+                
+                const priceElement = document.createElement('p');
+                priceElement.className = 'price';
+                priceElement.textContent = this.price;
+                
+                const featuresList = document.createElement('ul');
+                featuresList.className = 'features';
+                
+                this.features.forEach(feature => {
+                    const li = document.createElement('li');
+                    li.textContent = feature;
+                    featuresList.appendChild(li);
+                });
+                
+                const button = document.createElement('button');
+                button.className = 'btn';
+                button.textContent = this.buttonText;
+                if (this.onButtonClick) {
+                    button.addEventListener('click', this.onButtonClick);
+                }
+                
+                card.appendChild(titleElement);
+                card.appendChild(priceElement);
+                card.appendChild(featuresList);
+                card.appendChild(button);
+                
+                return card;
+            }
+        }
+
+        // Fonction utilitaire pour créer une carte de prix
+        function createPricingCard(title, price, features, buttonText = "Start Trial", onButtonClick = null) {
+            const card = new PricingCard(title, price, features, buttonText, onButtonClick);
+            return card.render();
+        }
+
+        // Exemple d'utilisation
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('pricing-container');
+            
+            // Carte 1 - Plan de base
+            const basicCard = createPricingCard(
+                'Plan de base',
+                '9,99 $ /mois',
+                [
+                    '1 Go Stockage',
+                    'Basic Support',
+                    'Toutes les fonctionnalités principales'
+                ],
+                'Start Trial',
+                () => alert('Plan de base sélectionné!')
+            );
+            container.appendChild(basicCard);
+            
+            // Carte 2 - Plan Pro (exemple)
+            const proCard = createPricingCard(
+                'Plan Pro',
+                '19,99 $ /mois',
+                [
+                    '10 Go Stockage',
+                    'Support Prioritaire',
+                    'Toutes les fonctionnalités principales',
+                    'Accès API'
+                ],
+                'Start Trial',
+                () => alert('Plan Pro sélectionné!')
+            );
+            container.appendChild(proCard);
+            
+            // Carte 3 - Plan Premium (exemple)
+            const premiumCard = createPricingCard(
+                'Plan Premium',
+                '29,99 $ /mois',
+                [
+                    'Stockage Illimité',
+                    'Support 24/7',
+                    'Toutes les fonctionnalités',
+                    'Accès API complet',
+                    'Personnalisation avancée'
+                ],
+                'Start Trial',
+                () => alert('Plan Premium sélectionné!')
+            );
+            container.appendChild(premiumCard);
+        });
+    </script>
+
+</body>
+</html>
